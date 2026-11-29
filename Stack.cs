@@ -382,6 +382,126 @@ namespace Prjcts
             }
         }
 
+        public static bool IsRisingOrLowering(Stack<int> s)
+        {
+            Stack<int> tmp = new Stack<int>();
+            int temp = 0;
+
+            bool risesLowers = false; // False - lowers, True - rises
+            bool isInOrder = true;
+
+            if (!s.IsEmpty())
+            {
+                temp = s.Pop();
+                while (!s.IsEmpty())
+                {
+                    if (!risesLowers)
+                    {
+                        if (s.Top() > temp)
+                        {
+                            risesLowers = true;
+                        }
+                    }
+                    else
+                    {
+                        if (s.Top() < temp)
+                        {
+                            isInOrder = false;
+                        }
+                    }
+
+                    temp = s.Pop();
+                }
+            }
+
+            while (!tmp.IsEmpty())
+            {
+                s.Push(tmp.Pop());
+            }
+
+            return isInOrder;
+        }
+
+        public static int TakeMin(Stack<int> s)
+        {
+            Stack<int> tmp = new Stack<int>();
+            bool firstItr = true;
+            int minValue = 0;
+
+            while (!s.IsEmpty())
+            {
+                if (firstItr)
+                {
+                    firstItr = false;
+                    minValue = s.Top();
+                }
+                else if (minValue > s.Top())
+                {
+                    minValue = s.Top();
+                }
+                tmp.Push(s.Pop());
+            }
+
+
+            while (!tmp.IsEmpty())
+            {
+                if (tmp.Top() == minValue)
+                {
+                    tmp.Pop();
+                }
+                else
+                {
+                    s.Push(tmp.Pop());
+                }
+            }
+
+            return minValue;
+        }
+
+        public static int TakeMinRecursive(Stack<int> s, int minValue = int.MaxValue) // Googled that
+        {
+            if (s.IsEmpty())
+            {
+                return minValue;
+            }
+
+            int x = s.Pop();
+            int rt;
+
+            if (x < minValue)
+            {
+                rt = TakeMinRecursive(s, x);
+            }
+            else
+            {
+                rt = TakeMinRecursive(s, minValue);
+            }
+
+            if (rt != x)
+            {
+                s.Push(x);
+            }
+
+            return rt;
+        }
+
+        public static void SortStack(Stack<int> s)
+        {
+            Stack<int> tmp = new Stack<int>();
+            int minVal;
+
+            while (!s.IsEmpty())
+            {
+                minVal = TakeMinRecursive(s);
+                tmp.Push(minVal);
+            }
+
+            while (!tmp.IsEmpty())
+            {
+                s.Push(tmp.Pop());
+            }
+        }
+
         public static void UnitTest1()
         {
             // Stack<int> stack1 = BuildStack(Funcs.GenArr(17, 0, 100));
@@ -390,7 +510,9 @@ namespace Prjcts
             Stack<string> stack2 = BuildStack(["Cooking", "GitHub", "Stationery", "SomeBullshit"]);
             Stack<int> stack3 = BuildStack([2, 3, 5, 6]);
             Stack<int> stack4 = BuildStack([3, 2, 6, 5]);
-            Stack<int> stack5 = BuildStack([2, 3, 4, 5, 7, 4, 2, 1]);
+            Stack<int> stack5 = BuildStack([2, 3, 4, 5, 8, 4, 2, 1]);
+            Stack<int> stack6 = BuildStack([7, 6, 5, 4, 3]);
+            Stack<int> tmpStack;
             // Console.WriteLine(stack2);
             //
             // Console.WriteLine($"Task5: {IsSorted(stack1)}");
@@ -431,6 +553,20 @@ namespace Prjcts
 
             // 15b: To reverse the stack
             // 15c: O(n) because going the length n 3 times, and O(3n) = O(n) and cuz there aren't nested loops
+
+            // Console.WriteLine(IsRisingOrLowering(stack3));
+            // Console.WriteLine(IsRisingOrLowering(stack6));
+            // Console.WriteLine(IsRisingOrLowering(stack4));
+
+            // tmpStack = CopyStack(stack5);
+            // Console.WriteLine(TakeMin(tmpStack));
+            //
+            // tmpStack = CopyStack(stack5);
+            // Console.WriteLine(TakeMinRecursive(tmpStack));
+
+            tmpStack = BuildStack([4, 7, 5, 8, 3, 9, 2, 6, 1]);
+            SortStack(tmpStack); // Time complexity is O(n²) (Cool symbols :D ¹²³‰↑↓∞←→—–≠±) because it's going over the same stack
+            Console.WriteLine(tmpStack); // over the cycles, so it's nested loops and it's O(n²)
         }
     }
 }
