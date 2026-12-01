@@ -502,6 +502,7 @@ namespace Prjcts
             }
         }
 
+
         public static void UnitTest1()
         {
             // Stack<int> stack1 = BuildStack(Funcs.GenArr(17, 0, 100));
@@ -512,6 +513,7 @@ namespace Prjcts
             Stack<int> stack4 = BuildStack([3, 2, 6, 5]);
             Stack<int> stack5 = BuildStack([2, 3, 4, 5, 8, 4, 2, 1]);
             Stack<int> stack6 = BuildStack([7, 6, 5, 4, 3]);
+            Stack<char> stack7 = BuildStack(['s', 't', 'a', 'r', 't', ' ', 't', 'h', 'e', ' ', 'r', 'a', 'c']);
             Stack<int> tmpStack;
             // Console.WriteLine(stack2);
             //
