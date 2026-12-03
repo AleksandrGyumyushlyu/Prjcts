@@ -502,6 +502,67 @@ namespace Prjcts
             }
         }
 
+        public static void Decrypt(string str)
+        {
+            Stack<char> strS = new Stack<char>();
+            string newStr = "";
+            int i = 0;
+            while (i < str.Length)
+            {
+                for (int j = 0; j < 5 && i < str.Length; j++, i++)
+                {
+                    strS.Push(str[i]);
+                }
+
+                while(!strS.IsEmpty())
+                {
+                    newStr += strS.Pop();
+                }
+            }
+
+            Console.WriteLine(newStr);
+        }
+
+        public static int MaxSequenceLength(Stack<int> s)
+        {
+            Stack<int> tmpS = new Stack<int>();
+            int length = 1;
+            int maxLength = 0;
+            int tmp = 0;
+
+            if (!s.IsEmpty())
+            {
+                tmp = s.Pop();
+            }
+
+            while (!s.IsEmpty())
+            {
+                if (tmp + 1 == s.Top())
+                {
+                    length++;
+                    if (length > maxLength)
+                    {
+                        maxLength = length;
+                    }
+                }
+                else
+                {
+                    length = 1;
+                }
+
+                tmp = s.Top();
+
+                tmpS.Push(s.Pop());
+            }
+
+
+            while (!tmpS.IsEmpty())
+            {
+                s.Push(tmpS.Pop());
+            }
+
+            return maxLength;
+        }
 
         public static void UnitTest1()
         {
@@ -511,9 +572,8 @@ namespace Prjcts
             Stack<string> stack2 = BuildStack(["Cooking", "GitHub", "Stationery", "SomeBullshit"]);
             Stack<int> stack3 = BuildStack([2, 3, 5, 6]);
             Stack<int> stack4 = BuildStack([3, 2, 6, 5]);
-            Stack<int> stack5 = BuildStack([2, 3, 4, 5, 8, 4, 2, 1]);
+            Stack<int> stack5 = BuildStack([2, 3, 4, 5, 8, 5, 4, 3, 2, 1]);
             Stack<int> stack6 = BuildStack([7, 6, 5, 4, 3]);
-            Stack<char> stack7 = BuildStack(['s', 't', 'a', 'r', 't', ' ', 't', 'h', 'e', ' ', 'r', 'a', 'c']);
             Stack<int> tmpStack;
             // Console.WriteLine(stack2);
             //
@@ -566,9 +626,12 @@ namespace Prjcts
             // tmpStack = CopyStack(stack5);
             // Console.WriteLine(TakeMinRecursive(tmpStack));
 
-            tmpStack = BuildStack([4, 7, 5, 8, 3, 9, 2, 6, 1]);
-            SortStack(tmpStack); // Time complexity is O(n²) (Cool symbols :D ¹²³‰↑↓∞←→—–≠±) because it's going over the same stack
-            Console.WriteLine(tmpStack); // over the cycles, so it's nested loops and it's O(n²)
+            // tmpStack = BuildStack([4, 7, 5, 8, 3, 9, 2, 6, 1]);
+            // SortStack(tmpStack); // Time complexity is O(n²) (Cool symbols :D ¹²³‰↑↓∞←→—–≠±) because it's going over the same stack
+            // Console.WriteLine(tmpStack); // over the cycles, so it's nested loops and it's O(n²)
+
+            Decrypt("Test1Test2Test3s p a");
+            Console.WriteLine(MaxSequenceLength(stack5));
         }
     }
 }
