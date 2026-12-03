@@ -630,8 +630,8 @@ namespace Prjcts
             // SortStack(tmpStack); // Time complexity is O(n²) (Cool symbols :D ¹²³‰↑↓∞←→—–≠±) because it's going over the same stack
             // Console.WriteLine(tmpStack); // over the cycles, so it's nested loops and it's O(n²)
 
-            Decrypt("Test1Test2Test3s p a");
-            Console.WriteLine(MaxSequenceLength(stack5));
+            // Decrypt("Test1Test2Test3s p a");
+            // Console.WriteLine(MaxSequenceLength(stack5));
         }
     }
 }

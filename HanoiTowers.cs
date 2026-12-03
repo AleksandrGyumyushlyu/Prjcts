@@ -16,7 +16,7 @@ namespace Prjcts
             this.towers[1] = new Stack<int>();
             this.towers[2] = new Stack<int>();
 
-            for (int i = 1; i <= numOfDiscs; i++)
+            for (int i = numOfDiscs; i > 0; i--)
             {
                 this.towers[0].Push(i);
             }
@@ -36,7 +36,7 @@ namespace Prjcts
                 return false;
             }
 
-            if (towers[toPoleNum].Top() > towers[fromPoleNum].Top())
+            if (IsEmpty(toPoleNum) || towers[toPoleNum].Top() > towers[fromPoleNum].Top())
             {
                 towers[toPoleNum].Push(towers[fromPoleNum].Pop());
                 return true;
@@ -64,8 +64,71 @@ namespace Prjcts
 
             while (!this.towers[poleNum].IsEmpty())
             {
-
+                tmp.Push(this.towers[poleNum].Pop());
+                numOfDiscs++;
             }
+
+            while (!tmp.IsEmpty())
+            {
+                this.towers[poleNum].Push(tmp.Pop());
+            }
+
+            return numOfDiscs;
+        }
+
+        public bool IsEmpty(int poleNum)
+        {
+            if (poleNum > 3 || poleNum < 0)
+            {
+                return true;
+            }
+
+            return this.towers[poleNum].IsEmpty();
+        }
+
+        public int GetSizeTopDisc(int poleNum)
+        {
+            if (poleNum > 3 || poleNum < 0)
+            {
+                return 0;
+            }
+            
+            if (!this.IsEmpty(poleNum))
+            {
+                return this.towers[poleNum].Top();
+            }
+            else
+            {
+                return 0;
+            }
+        }
+
+        public override string ToString()
+        {
+            return $"Tower1: {this.towers[0]}\nTower2: {this.towers[1]}\nTower3: {this.towers[2]}";
+        }
+    }
+
+    public class PlayingTowers
+    {
+        public static void UnitTest()
+        {
+            HanoiTowers t = new HanoiTowers(5);
+
+            Console.WriteLine(t);
+
+            Console.WriteLine(t.MoveDisc(0, 1));
+            Console.WriteLine(t);
+
+            Console.WriteLine(t.GetNumOfDiscs());
+            Console.WriteLine(t.GetNumOfDiscs(0));
+            Console.WriteLine(t.GetNumOfDiscs(1));
+            Console.WriteLine(t.GetSizeTopDisc(1));
+
+            Console.WriteLine(t.MoveDisc(1, 0));
+            Console.WriteLine(t);
+            Console.WriteLine(t.IsEmpty(1));
+            Console.WriteLine(t.IsEmpty(2));
         }
     }
 }
